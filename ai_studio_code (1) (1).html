@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storacube – Store Smarter, Share Space</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root{
+      /* New Neighborly Palette */
+      --neighborly-blue: #267DBF; /* Primary Accent */
+      --neighborly-yellow: #FAD957; /* Secondary Accent */
+      --dark-gray: #57595E; /* Main text */
+      --light-gray: #EDEDED; /* Light background */
+      --white: #FFFFFF;
+
+      /* Re-mapping original vars to new palette */
+      --blue-light: var(--neighborly-blue); /* Used for gradients, can be adjusted */
+      --blue-dark: var(--neighborly-blue); /* Used for gradients, can be adjusted */
+      --bg: var(--light-gray); /* Lighter background */
+      --text: var(--dark-gray);
+      --muted: #7f8c8d; /* Slightly lighter than dark-gray for muted text */
+      --radius-sm:12px;
+      --radius-md:24px;
+      --radius-lg:36px;
+    }
+    body{
+      margin:0;
+      font-family:'Inter', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    a {
+      text-decoration: none;
+    }
+
+    /* Utility Classes */
+    .text-center { text-align: center; }
+    .py-12 { padding-top: 48px; padding-bottom: 48px; }
+    .my-12 { margin-top: 48px; margin-bottom: 48px; }
+
+    /* Header & Hero Section */
+    header{
+      background: linear-gradient(135deg, var(--neighborly-blue) 0%, #3a97e6 100%); /* Blue gradient */
+      color:var(--white);
+      text-align:center;
+      padding:120px 20px 80px;
+      border-radius:0 0 var(--radius-lg) var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 550px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    header::before { /* Animated Background */
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(38, 125, 191, 0.3) 25%, /* Neighborly Blue */
+        rgba(250, 217, 87, 0.4) 50%, /* Neighborly Yellow */
+        rgba(255, 255, 255, 0.2) 75%,
+        rgba(38, 125, 191, 0.3) 100%
+      );
+      background-size: 200% 200%;
+      animation: gradientAnimation 20s ease infinite alternate;
+      pointer-events: none;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header .content {
+        position: relative;
+        z-index: 2;
+    }
+
+    header h1{
+      font-family:'Montserrat', sans-serif;
+      font-size: clamp(40px, 7vw, 64px);
+      margin:0 0 16px;
+      line-height:1.1;
+      font-weight: 800;
+      letter-spacing: -2px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      max-width: 900px;
+    }
+    header p{
+      font-size: clamp(18px, 2.8vw, 24px);
+      max-width:900px;
+      margin:0 auto 40px;
+      font-weight: 400;
+      opacity: 0.98;
+    }
+
+    .cta{
+      background:var(--white); /* White for CTA */
+      color:var(--neighborly-blue); /* Blue text on CTA */
+      padding:18px 36px;
+      border-radius:999px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(38, 125, 191, 0.1), transparent); /* Blue shimmer */
+        transition: left 0.8s ease;
+    }
+    .cta:hover::before {
+        left: 100%;
+    }
+    .cta:hover{
+      background:var(--neighborly-yellow); /* Yellow on hover */
+      color:var(--dark-gray);
+      box-shadow:0 15px 40px rgba(0,0,0,0.3);
+      transform: translateY(-7px) scale(1.03);
+    }
+    .cta i {
+      font-size: 1.2em;
+    }
+
+    /* Sections */
+    section{
+      max-width:1200px;
+      margin:100px auto;
+      padding:0 25px;
+    }
+    h2{
+      font-family:'Montserrat', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom:40px;
+      text-align:center;
+      color:var(--dark-gray); /* Dark text for headings */
+      font-weight: 800;
+      position: relative;
+      padding-bottom: 15px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 5px;
+      background: var(--neighborly-yellow); /* Neighborly Yellow underline */
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(250, 217, 87, 0.5);
+    }
+
+    /* Cards Grid */
+    .cards{
+      display:grid;
+      gap:30px;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    }
+
+    /* Generic Card Styles */
+    .card, .storage-item-card {
+      background: var(--white); /* White cards */
+      padding:35px;
+      border-radius:var(--radius-md);
+      text-align:center;
+      box-shadow:0 15px 45px rgba(0,0,0,.1); /* Lighter, softer shadow */
+      transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: 1px solid rgba(0,0,0,0.05); /* Very light border */
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before, .storage-item-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 75% 25%, rgba(38, 125, 191, 0.1) 0%, transparent 40%); /* Subtle blue glow */
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .card:hover::before, .storage-item-card:hover::before {
+      opacity: 1;
+    }
+    .card:hover, .storage-item-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      box-shadow:0 25px 60px rgba(0,0,0,.15);
+      border-color: var(--neighborly-blue);
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%); /* Slight gradient on hover */
+    }
+    .card span, .storage-item-card i {
+      font-size: clamp(48px, 7vw, 70px);
+      display:block;
+      margin-bottom:20px;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      line-height: 1;
+      color: var(--neighborly-blue); /* Neighborly Blue for icons */
+      text-shadow: 0 0 10px rgba(38, 125, 191, 0.3);
+    }
+    .card:hover span, .storage-item-card:hover i {
+        transform: scale(1.15) rotate(5deg);
+        color: var(--neighborly-yellow); /* Neighborly Yellow on hover */
+        text-shadow: 0 0 15px rgba(250, 217, 87, 0.5);
+    }
+    .card strong, .storage-item-card strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: clamp(20px, 2.8vw, 24px);
+        color: var(--dark-gray);
+        font-weight: 700;
+        line-height: 1.3;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .card p, .storage-item-card p {
+        font-size: clamp(15px, 2vw, 17px);
+        color: var(--muted);
+        margin: 0;
+    }
+
+    /* Specific styles for "You can store items like..." section */
+    .storage-items-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 768px) {
+      .storage-items-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      }
+    }
+    .storage-item-card {
+      padding: 25px 15px;
+    }
+    .storage-item-card i {
+      font-size: clamp(40px, 6vw, 55px);
+      margin-bottom: 15px;
+    }
+    .storage-item-card strong {
+      font-size: clamp(17px, 2.4vw, 20px);
+    }
+
+
+    /* FAQ Section */
+    .faq details{
+      background: var(--white);
+      padding:25px 35px;
+      border-radius:var(--radius-md);
+      margin-bottom:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+      transition: all 0.4s ease-out;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .faq details:hover{
+        box-shadow:0 18px 45px rgba(0,0,0,.12);
+        transform: translateY(-5px);
+        border-color: var(--neighborly-blue);
+    }
+    .faq summary{
+      cursor:pointer;
+      font-weight:700;
+      font-size: clamp(17px, 2.5vw, 1.2em);
+      list-style: none;
+      position: relative;
+      padding-right: 45px;
+      color: var(--dark-gray);
+      transition: color 0.3s ease;
+    }
+    .faq summary:hover {
+      color: var(--neighborly-blue);
+    }
+    .faq summary::-webkit-details-marker {
+        display: none;
+    }
+    .faq summary::before {
+        content: '\2b';
+        font-family: 'Remixicon';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%) rotate(0deg);
+        font-size: 1.6em;
+        line-height: 1;
+        transition: transform 0.3s ease-out;
+        color: var(--neighborly-blue); /* Neighborly Blue for plus/minus */
+        font-weight: normal;
+    }
+    .faq details[open] summary::before {
+        content: '\2212';
+        transform: translateY(-50%) rotate(180deg);
+    }
+    .faq p{
+        padding-top: 18px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: clamp(16px, 2.2vw, 17px);
+        border-top: 1px solid rgba(0,0,0,0.08);
+        margin-top: 18px;
+        padding-top: 25px;
+    }
+
+    /* Footer */
+    footer{
+      background: linear-gradient(180deg, var(--neighborly-blue) 0%, #3a97e6 100%); /* Blue gradient */
+      color:var(--white);
+      text-align:center;
+      padding:60px 20px;
+      margin-top:100px;
+      border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+      box-shadow: 0 -15px 40px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    footer .footer-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    footer p {
+      margin-bottom: 20px;
+      font-size: 1.2em;
+      opacity: 0.98;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    footer a{
+      color:var(--white); /* White for footer links */
+      text-decoration:none;
+      font-weight:600;
+      transition: color 0.3s ease, transform 0.2s ease, text-shadow 0.3s ease;
+      display: inline-block;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+    footer a:hover{
+        color:var(--neighborly-yellow); /* Yellow on hover */
+        text-decoration: underline;
+        transform: translateY(-3px) scale(1.05);
+        text-shadow: 0 0 12px rgba(250, 217, 87, 0.7);
+    }
+    .instagram-link {
+        font-style: italic;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .instagram-link i {
+        font-size: 1.2em;
+        transition: transform 0.3s ease;
+    }
+    .instagram-link:hover i {
+        transform: rotate(10deg) scale(1.1);
+    }
+    .instagram-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--white); /* White underline */
+        box-shadow: 0 0 8px var(--white);
+        transition: width 0.5s ease-out;
+        border-radius: 999px;
+    }
+    .instagram-link:hover::after {
+        width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header>
+    <div class="content">
+        <h1>Your Extra Space, Closer Than You Think.</h1>
+        <p>India’s most trusted peer-to-peer storage marketplace. Find secure space nearby or embrace the warmth of earning by sharing yours.</p>
+        <a href="https://www.instagram.com/storacube" target="_blank" class="cta">Discover Your Perfect Space <i class="ri-lightbulb-flash-line"></i></a>
+    </div>
+  </header>
+
+  <!-- STORE ITEMS LIKE -->
+  <section>
+    <h2>What Can You Store With Storacube?</h2>
+    <div class="cards storage-items-grid">
+      <a href="#" class="storage-item-card">
+        <i class="ri-sofa-line"></i><strong>Furniture</strong>
+      </a>
+      <a href="#" class="storage-item-card">
+        <i class="ri-book-2-line"></i><strong>Documents & Books</strong>
+      </a>
+      <a href="#" class="storage-item-card">
+        <i class="ri-luggage-line"></i><strong>Bags & Luggage</strong>
+      </a>
+      <a href="#" class="storage-item-card">
+        <i class="ri-car-line"></i><strong>Vehicles</strong>
+      </a>
+      <a href="#" class="storage-item-card">
+        <i class="ri-palette-line"></i><strong>Art & Collectibles</strong>
+      </a>
+      <a href="#" class="storage-item-card">
+        <i class="ri-archive-line"></i><strong>Business Inventory</strong>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS - FIND & BOOK -->
+  <section>
+    <h2>How Storacube Works: Simple Steps to Storage</h2>
+    <div class="cards">
+      <div class="card">
+        <span><i class="ri-map-pin-line"></i></span>
+        <strong>Find Nearby Space</strong>
+        <p>Effortlessly locate available storage solutions in your area.</p>
+      </div>
+      <div class="card">
+        <span><i class="ri-bookmark-line"></i></span>
+        <strong>Book with Ease</strong>
+        <p>Select and reserve your ideal spot in just a few clicks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARN AS A HOST -->
+  <section>
+    <h2>Unlock Your Earning Potential: Become a Host</h2>
+    <div class="cards">
+      <div class="card">
+        <span><i class="ri-home-line"></i></span>
+        <strong>Share Your Extra Space</strong>
+        <p>Turn unused areas like garages or spare rooms into valuable assets.</p>
+      </div>
+      <div class="card">
+        <span><i class="ri-hand-coin-line"></i></span>
+        <strong>Generate Steady Income</strong>
+        <p>Earn reliably by offering a helping hand and a safe space.</p>
+      </div>
+      <div class="card">
+        <span><i class="ri-user-heart-line"></i></span>
+        <strong>Join Our Trusted Community</strong>
+        <p>Become a verified host and connect with people in need of space.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE STORACUBE -->
+  <section>
+    <h2>Why Choose Storacube: Your Storage Partner</h2>
+    <div class="cards">
+      <div class="card">
+        <span><i class="ri-award-line"></i></span>
+        <strong>Trusted & Verified Hosts</strong>
+        <p>Every host is carefully vetted for your peace of mind and security.</p>
+      </div>
+      <div class="card">
+        <span><i class="ri-archive-stack-line"></i></span>
+        <strong>Flexible Storage Options</strong>
+        <p>From small boxes to large furniture, find the perfect fit for your items.</p>
+      </div>
+      <div class="card">
+        <span><i class="ri-bank-card-line"></i></span>
+        <strong>Secure & Insured Options</strong>
+        <p>Optional insurance and secure transactions for worry-free storage.</p>
+      </div>
+      <div class="card">
+        <span><i class="ri-calendar-check-line"></i></span>
+        <strong>Effortless Scheduling</strong>
+        <p>Manage your storage bookings with flexible and easy-to-use scheduling.</p>
+      </div>
+      <div class="card">
+        <span><i class="ri-eye-line"></i></span>
+        <strong>Transparent Tracking</strong>
+        <p>Stay informed about your stored items with clear and accessible updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Common Questions: Your Storacube Guide</h2>
+    <details><summary>What if my item is stolen?</summary><p>We verify hosts, offer deposits, and provide insurance for security. We have a robust verification process for all hosts, which includes ID and background checks. Additionally, we facilitate secure payment processing and offer optional insurance coverage for your items, providing peace of mind.</p></details>
+    <details><summary>Are hosts verified?</summary><p>Yes, absolutely! Every host on Storacube undergoes a comprehensive verification process. This includes ID verification, background checks, and a review of their available space to ensure it meets our safety and quality standards.</p></details>
+    <details><summary>How much does it cost?</summary><p>The cost of storage with Storacube is highly competitive and often significantly cheaper than traditional self-storage warehouses, usually around 50% less. Pricing depends on various factors such as the size of the space you need, the duration of storage, and the specific location. You can get an instant quote when browsing spaces.</p></details>
+    <details><summary>What types of items can I store?</summary><p>Storacube is incredibly flexible! You can store almost anything, from small items like luggage, boxes, and seasonal clothing to larger items such as furniture, sports equipment, and even vehicles (depending on the host's space). Hazardous materials and illegal items are strictly prohibited.</p></details>
+    <details><summary>How do I become a host?</summary><p>Becoming a Storacube host is simple! Just sign up, list your available space (garage, spare room, basement, attic, etc.), set your price, and complete our verification process. Once approved, your listing goes live, and you can start earning passive income by sharing your unused space!</p></details>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+        <p>Ready to declutter or brighten your income?</p>
+        <a href="https://www.instagram.com/storacube" target="_blank" class="cta">Join Storacube Today! <i class="ri-heart-line"></i></a>
+        <p style="margin-top: 30px; font-size: 1em;">© 2025 Storacube · Follow us on <a href="https://www.instagram.com/storacube" target="_blank" class="instagram-link">Instagram <i class="ri-instagram-line"></i></a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
